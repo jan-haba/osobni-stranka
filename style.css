@@ -20,25 +20,6 @@ html {
   scroll-behavior: smooth;
 }
 
-nav a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.5rem;
-  padding: 0.5rem 1rem;
-  background-color: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 0.5rem;
-  color: var(--link);
-  text-decoration: none;
-  font-weight: 600;
-}
-
-nav a:hover {
-  background-color: var(--link);
-  color: var(--bg);
-  border-color: var(--link);
-}
-
 body {
   margin: 0;
   padding-top: 2rem;
@@ -72,6 +53,11 @@ body {
 a {
   color: var(--link);
   overflow-wrap: anywhere;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    opacity 0.25s ease;
 }
 
 .site-header,
@@ -104,12 +90,30 @@ nav ul {
   margin: 0;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem 1rem;
+  gap: 0.5rem;
+}
+
+nav li {
+  flex: 1 1 auto;
 }
 
 nav a {
-  display: inline-block;
-  padding: 0.5rem 0.25rem;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5rem;
+  padding: 0.5rem 1rem;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  color: var(--link);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+nav a:hover {
+  background-color: var(--link);
+  color: var(--bg);
+  border-color: var(--link);
 }
 
 main {
@@ -129,11 +133,21 @@ h3 {
 }
 
 .card {
-  background-color: var(--surface);
+  background-color: color-mix(in srgb, var(--surface) 88%, transparent);
+  backdrop-filter: blur(0.35rem);
   border: 1px solid var(--border);
   border-radius: 0.75rem;
   padding: 1.25rem;
   margin-bottom: 1rem;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-0.2rem);
 }
 
 figure {
@@ -144,6 +158,12 @@ img {
   display: block;
   max-width: 100%;
   height: auto;
+}
+
+#projekty img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
 }
 
 table {
@@ -195,44 +215,15 @@ footer {
   text-decoration: none;
   font-weight: 600;
   overflow-wrap: anywhere;
-}
-
-.btn:hover {
-  opacity: 0.9;
-}
-
-nav ul {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-nav li {
-  flex: 1 1 auto;
-}
-
-#projekty img {
-  width: 100%;
-  aspect-ratio: 1 / 1;
-  object-fit: contain;
-}
-
-a,
-.btn,
-.card {
   transition:
     background-color 0.25s ease,
     color 0.25s ease,
     border-color 0.25s ease,
-    opacity 0.25s ease,
-    transform 0.25s ease;
+    opacity 0.25s ease;
 }
 
-.card:hover {
-  transform: translateY(-0.2rem);
+.btn:hover {
+  opacity: 0.9;
 }
 
 @media (min-width: 40em) {
@@ -360,7 +351,19 @@ a,
 }
 
 @media (prefers-reduced-transparency: reduce) {
-  /* TODO */
+  .card,
+  .site-header,
+  table,
+  nav a,
+  .btn {
+    background-color: var(--surface);
+    backdrop-filter: none;
+    opacity: 1;
+  }
+
+  .btn:hover {
+    opacity: 1;
+  }
 }
 
 @media (forced-colors: active) {
