@@ -367,5 +367,48 @@ footer {
 }
 
 @media (forced-colors: active) {
-  /* TODO */
+  .card,
+  table,
+  th,
+  td,
+  nav a,
+  .btn {
+    border: 2px solid ButtonBorder;
+    background-color: Canvas;
+    color: CanvasText;
+  }
+
+  .btn,
+  nav a:hover {
+    background-color: ButtonFace;
+    color: ButtonText;
+    border-color: ButtonBorder;
+  }
+
+  a {
+    color: LinkText;
+    text-decoration: underline;
+  }
+
+  :focus-visible,
+  .skip-link:focus {
+    outline: 3px solid Highlight;
+    outline-offset: 3px;
+  }
+
+  .card:hover {
+    border-color: Highlight;
+  }
+}
+
+@media (prefers-color-scheme: dark) and (prefers-contrast: more) {
+  :root {
+    --bg: #000000;
+    --surface: #000000;
+    --text: #ffffff;
+    --muted: #f2f2f2;
+    --link: #80caff;
+    --border: #ffffff;
+    --focus: #ffd43b;
+  }
 }
