@@ -1,19 +1,20 @@
 <!DOCTYPE html>
 <html lang="cs">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- TODO (tmavý režim): po přidání tmavého schématu změňte content na "light dark" -->
-  <meta name="color-scheme" content="light">
-  <title>TODO: Jméno Příjmení – osobní stránka</title>
-  <link rel="stylesheet" href="css/style.css">
+  <meta name="color-scheme" content="light dark">
+  <title>Jan Haba – osobní stránka</title>
+  <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
   <a class="skip-link" href="#obsah">Přejít na obsah</a>
 
   <header class="site-header">
-    <h1>TODO: Jméno Příjmení</h1>
-    <p>TODO: jedna věta o vás.</p>
+    <h1>Jan Haba</h1>
+    <p>Osobní stránka Jana Haby</p>
     <nav aria-label="Hlavní navigace">
       <ul>
         <li><a href="#o-mne">O mně</a></li>
@@ -28,25 +29,42 @@
 
     <section id="o-mne" class="card" aria-labelledby="o-mne-nadpis">
       <h2 id="o-mne-nadpis">O mně</h2>
-      <!-- TODO: vložte fotku nebo obrázek do složky img/, odkomentujte řádek níže
-           a vyplňte výstižný alt (u čistě dekorativního obrázku alt prázdný):
-      -->
-      <p>TODO: pár vět o vás.</p>
+      <figure>
+        <img src="img/userPicture.jpg" alt="Portrét Jana Haby">
+      </figure>
+      <p>Jsem student Střední průmyslové školy elektrotechnické v Praze na Ječné a začínající programátor s kreativní
+        duší a zálibou v kreslení, který vidí budoucnost v umělé inteligenci.</p>
     </section>
 
     <section id="projekty" aria-labelledby="projekty-nadpis">
       <h2 id="projekty-nadpis">Projekty</h2>
-      <!-- TODO: alespoň tři položky, každá s obrázkem. Zkopírujte celý prvek article a upravte ho. -->
       <article class="card">
-        <h3>TODO: název projektu</h3>
-        <p>TODO: stručný popis projektu.</p>
+        <h3 lang="en">Saturn Expedition</h3>
+        <figure>
+          <img src="img/images.jpg" alt="Planeta Saturn s prstenci">
+        </figure>
+        <p>Moje první pořádná konzolová hra s prvkem časové smyčky.</p>
+      </article>
+      <article class="card">
+        <h3 lang="en">Media Library</h3>
+        <figure>
+          <img src="img/books.jpg" alt="Tři knihy naskládané na sobě">
+        </figure>
+        <p>Desktopová aplikace, kde si uživatel může ukládat a hodnotit zhlédnutá média.</p>
+      </article>
+      <article class="card">
+        <h3 lang="en">Game of Differences</h3>
+        <figure>
+          <img src="img/images (1).png" alt="Logo herního enginu Unity">
+        </figure>
+        <p>Hra vytvořená v Unity, kde hráč hledá rozdíly.</p>
       </article>
     </section>
 
     <section id="dovednosti" aria-labelledby="dovednosti-nadpis">
       <h2 id="dovednosti-nadpis">Dovednosti</h2>
       <table>
-        <caption>TODO: popisek tabulky</caption>
+        <caption>Přehled dovedností</caption>
         <thead>
           <tr>
             <th scope="col">Dovednost</th>
@@ -55,8 +73,24 @@
         </thead>
         <tbody>
           <tr>
-            <th scope="row">TODO: dovednost</th>
-            <td>TODO: úroveň</td>
+            <th scope="row">HTML + CSS</th>
+            <td>začátečník</td>
+          </tr>
+          <tr>
+            <th scope="row">Java</th>
+            <td>pokročilý</td>
+          </tr>
+          <tr>
+            <th scope="row">Unity</th>
+            <td>začátečník</td>
+          </tr>
+          <tr>
+            <th scope="row">Blender</th>
+            <td>pokročilý</td>
+          </tr>
+          <tr>
+            <th scope="row">Střih videa</th>
+            <td>pokročilý</td>
           </tr>
         </tbody>
       </table>
@@ -65,15 +99,16 @@
     <section id="kontakt" class="card" aria-labelledby="kontakt-nadpis">
       <h2 id="kontakt-nadpis">Kontakt</h2>
       <address>
-        <!-- TODO: e-mail jako odkaz (mailto:), případně město nebo odkaz na profil -->
-        <p>E-mail: <a href="mailto:TODO">TODO</a></p>
+        <p>E-mail: <a href="mailto:jan.habos404@gmail.com">jan.habos404@gmail.com</a></p>
+        <p>GitHub: <a href="https://github.com/jan-haba" target="_blank" rel="noopener noreferrer">jan-haba</a></p>
       </address>
     </section>
 
   </main>
 
   <footer>
-    <p>© TODO: rok a jméno</p>
+    <p>© 2026 Jan Haba</p>
   </footer>
 </body>
+
 </html>
