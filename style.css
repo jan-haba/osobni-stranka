@@ -273,8 +273,54 @@ nav li {
   }
 }
 
+/* Vyšší kontrast (WCAG AAA: kontrast >= 7:1) */
 @media (prefers-contrast: more) {
-  /* TODO */
+  :root {
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --text: #000000;
+    --muted: #111111;
+    --link: #0000cc;
+    --border: #000000;
+    --focus: #b45309;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #000000;
+      --surface: #000000;
+      --text: #ffffff;
+      --muted: #f2f2f2;
+      --link: #80caff;
+      --border: #ffffff;
+      --focus: #ffd43b;
+    }
+  }
+
+  body,
+  header,
+  main,
+  section,
+  article,
+  footer,
+  .card {
+    background-image: none !important;
+  }
+
+  .card,
+  table,
+  th,
+  td,
+  nav a,
+  .btn {
+    border: 2px solid var(--border);
+  }
+
+  a {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    text-decoration-thickness: 2px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
