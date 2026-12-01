@@ -12,9 +12,9 @@
 
 | Problém | Jak jsem ho našel | Oprava (commit) | Kritérium WCAG |
 | --- | --- | --- | --- |
-| Nízký kontrast odkazu „Přejít na obsah“ (`.skip-link`) na tmavém pozadí | WAVE (Contrast Errors) | `<HASH_1>` | 1.4.3 |
-| Nedostatečný kontrast barvy odkazů (`--link`) ve výchozím schématu | Kontrola kontrastu v DevTools | `<HASH_2>` | 1.4.3 |
-| Chybějící odsazení při skoku na kotvu (`scroll-padding-top`) / malá klikací plocha odkazů | Ruční test klávesnicí a WCAG 2.2 | `<HASH_3>` | 2.4.11 / 2.5.8 |
+| Nízký kontrast odkazu „Přejít na obsah“ (`.skip-link`) na tmavém pozadí | WAVE (Contrast Errors) | `7541e9f` | 1.4.3 |
+| Nedostatečná klikací výška a styl tlačítka „Přejít na obsah“ (`.skip-link`) | Ruční kontrola ovládání a velikosti cíle | `7541e9f` | 2.5.8 |
+| Testování a sjednocování barvy odkazů (`--link`) při sloučení větví | Git merge / kontrola kontrastu v CSS | `7cecda8` | 1.4.3 |
 
 ## Test media rules
 
@@ -49,7 +49,7 @@ Specifikace: https://www.w3.org/TR/WCAG22/ (kritérium najdete podle čísla).
 | 1.3.5 | Identify Input Purpose | AA | Nevztahuje se | Na stránce není formulář pro zadávání osobních údajů. |
 | 1.4.1 | Use of Color | A | Splněno | Barva není jediným nositelem informace; odkazy jsou odlišeny i podtržením a kontextem. |
 | 1.4.2 | Audio Control | A | Nevztahuje se | Na stránce se automaticky nepřehrává žádný zvuk. |
-| 1.4.3 | Contrast (Minimum) | AA | Splněno | Veškerý text i odkaz `.skip-link` splňují minimální kontrast 4,5:1 (ověřeno ve WAVE a DevTools). |
+| 1.4.3 | Contrast (Minimum) | AA | Splněno | Veškerý text i tlačítko `.skip-link` splňují minimální kontrast 4,5:1 (ověřeno ve WAVE a DevTools). |
 | 1.4.4 | Resize Text | AA | Splněno | Písmo a mezery jsou v relativních jednotkách (`rem`), při přiblížení na 200 % nic nezmizí ani se nepřekrývá. |
 | 1.4.5 | Images of Text | AA | Splněno | Text je zapsán přímo v HTML, nikoli jako obrázek textu. |
 | 1.4.10 | Reflow | AA | Splněno | Při přiblížení na 400 % (šířka 320 px) se obsah zalomí bez vodorovného posuvníku. |
@@ -67,7 +67,7 @@ Specifikace: https://www.w3.org/TR/WCAG22/ (kritérium najdete podle čísla).
 | 2.2.1 | Timing Adjustable | A | Nevztahuje se | Stránka nemá žádné časové limity. |
 | 2.2.2 | Pause, Stop, Hide | A | Nevztahuje se | Na stránce není žádný automaticky se pohybující nebo aktualizující obsah. |
 | 2.3.1 | Three Flashes or Below Threshold | A | Splněno | Stránka neobsahuje žádné blikající prvky. |
-| 2.4.1 | Bypass Blocks | A | Splněno | Na začátku stránky je funkční odkaz „Přejít na obsah“ (`.skip-link`). |
+| 2.4.1 | Bypass Blocks | A | Splněno | Na začátku stránky je funkční tlačítko/odkaz „Přejít na obsah“ (`.skip-link`). |
 | 2.4.2 | Page Titled | A | Splněno | Stránka má výstižný element `<title>` odpovídající jejímu obsahu. |
 | 2.4.3 | Focus Order | A | Splněno | Pořadí fokusu při stisknutí `Tab` odpovídá přirozenému pořadí prvků v dokumentu. |
 | 2.4.4 | Link Purpose (In Context) | A | Splněno | Všechny odkazy mají srozumitelný text, který dává smysl i mimo kontext. |
@@ -76,11 +76,11 @@ Specifikace: https://www.w3.org/TR/WCAG22/ (kritérium najdete podle čísla).
 | 2.4.7 | Focus Visible | AA | Splněno | Všechny interaktivní prvky mají výrazný viditelný fokus přes `:focus-visible`. |
 | 2.4.11 | Focus Not Obscured (Minimum) (nové) | AA | Splněno | Žádný pevně ukotvený prvek nezakrývá aktuálně zaostřený prvek při posouvání klávesnicí. |
 | 2.5.1 | Pointer Gestures | A | Nevztahuje se | Stránka nevyžaduje vícedotyková ani složitá gesta ukazatelem. |
-| 2.5.2 | Pointer Cancellation | A | Splněno | Odkazy se aktivují standardně až při uvolnění tlačítka myši (`click`). |
-| 2.5.3 | Label in Name | A | Splněno | Viditelný text všech odkazů odpovídá jejich přístupnému názvu. |
+| 2.5.2 | Pointer Cancellation | A | Splněno | Odkazy a tlačítka se aktivují standardně až při uvolnění tlačítka myši (`click`). |
+| 2.5.3 | Label in Name | A | Splněno | Viditelný text všech odkazů a ovládacích prvků odpovídá jejich přístupnému názvu. |
 | 2.5.4 | Motion Actuation | A | Nevztahuje se | Žádná funkce stránky se neovládá pohybem nebo nakláněním zařízení. |
 | 2.5.7 | Dragging Movements (nové) | AA | Nevztahuje se | Na stránce nejsou žádné prvky vyžadující přetahování (drag-and-drop). |
-| 2.5.8 | Target Size (Minimum) (nové) | AA | Splněno | Všechny odkazy v navigaci a interaktivní prvky mají dostatečnou klikací plochu alespoň 24×24 CSS px (nebo jsou řádkové v textu). |
+| 2.5.8 | Target Size (Minimum) (nové) | AA | Splněno | Interaktivní prvky včetně `.skip-link` mají výšku alespoň `2.5rem` (40 px) a splňují minimální velikost cíle. |
 
 ### 3 Understandable (srozumitelnost)
 
@@ -91,7 +91,7 @@ Specifikace: https://www.w3.org/TR/WCAG22/ (kritérium najdete podle čísla).
 | 3.2.1 | On Focus | A | Splněno | Zaostření žádného prvku nevyvolá neočekávanou změnu kontextu ani přesměrování. |
 | 3.2.2 | On Input | A | Nevztahuje se | Na stránce nejsou vstupní ovládací prvky měnící nastavení. |
 | 3.2.3 | Consistent Navigation | AA | Nevztahuje se | Jde o jednu stránku, navigace zůstává konzistentní. |
-| 3.2.4 | Consistent Identification | AA | Splněno | Prvky se stejnou funkcí (odkazy, karty projektů) jsou konzistentně pojmenovány i nastylovány. |
+| 3.2.4 | Consistent Identification | AA | Splněno | Prvky se stejnou funkcí (odkazy, tlačítka, karty projektů) jsou konzistentně pojmenovány i nastylovány. |
 | 3.2.6 | Consistent Help (nové) | A | Nevztahuje se | Stránka je jednostránková a neobsahuje opakující se mechanismy nápovědy napříč více stránkami. |
 | 3.3.1 | Error Identification | A | Nevztahuje se | Na stránce není žádný formulář. |
 | 3.3.2 | Labels or Instructions | A | Nevztahuje se | Na stránce nejsou žádné formulářové vstupy. |
