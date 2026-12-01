@@ -2,7 +2,7 @@
 
 Responzivní osobní webová stránka zaměřená na přístupnost (WCAG) a přizpůsobení uživatelským předvolbám pomocí moderního CSS a sémantického HTML.
 
-> Živý web (GitHub Pages): doplňte URL po publikaci v *Settings -> Pages* (např. `https://<uzivatel>.github.io/<repozitar>/`).
+> Živý web (GitHub Pages): https://jan-haba.github.io/osobni-stranka/
 
 ## Použité technologie a design systém
 
