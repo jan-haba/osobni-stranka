@@ -30,19 +30,39 @@ body {
 }
 
 .skip-link {
-  position: absolute;
-  left: -9999px;
-  top: 0.5rem;
-  background: var(--link);
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5rem;
+  padding: 0.5rem 1rem;
+  margin-left: 1rem;
+  background-color: #111827;
   color: #ffffff;
-  padding: 0.75rem 1rem;
+  border: 2px solid var(--border);
   border-radius: 0.5rem;
   text-decoration: none;
   font-weight: 600;
 }
 
-.skip-link:focus {
-  left: 0.5rem;
+.skip-link:hover {
+  background-color: #1f2937;
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  background-color: #111827;
+  color: #ffffff;
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  background-color: #111827;
+  color: #ffffff;
+  outline: 3px solid #ffffff;
+  outline-offset: 2px;
 }
 
 :focus-visible {
